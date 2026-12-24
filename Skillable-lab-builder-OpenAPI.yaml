@@ -22,7 +22,7 @@ paths:
   /v1/labprofiles/{labProfileId}/activities:
     get:
       tags:
-        - LabProfileActivities
+        - Lab Profile Activities
       summary: Retrieves one page of the activities a lab profile delivers.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -276,7 +276,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     post:
       tags:
-        - LabProfileActivities
+        - Lab Profile Activities
       summary: Creates a batch of activities on a lab profile, with their answers, scripts, outcomes and skills, all or nothing.
       description: |-
         **All or nothing.** Every activity and child is written in one transaction, or nothing is. A refused request
@@ -575,7 +575,7 @@ paths:
       operationId: createActivities
     patch:
       tags:
-        - LabProfileActivities
+        - Lab Profile Activities
       summary: |-
         Changes a batch of a lab profile's activities, each identified by its id or your external id, sending only what
         changes, all or nothing.
@@ -830,7 +830,7 @@ paths:
       operationId: patchActivities
     delete:
       tags:
-        - LabProfileActivities
+        - Lab Profile Activities
       summary: |-
         Deletes several of a lab profile's activities at once, named by Skillable id, by your external id, or both, all or
         nothing.
@@ -967,7 +967,7 @@ paths:
   /v1/labprofiles/{labProfileId}/activities/{activityId}:
     get:
       tags:
-        - LabProfileActivities
+        - Lab Profile Activities
       summary: Retrieves one of a lab profile's activities by its Skillable id, with its answers, scripts, outcomes, skills and version.
       description: |-
         **Always the full definition.** The response is the activity as the list returns it with every `include`: `answers`
@@ -1113,7 +1113,7 @@ paths:
       operationId: getActivity
     patch:
       tags:
-        - LabProfileActivities
+        - Lab Profile Activities
       summary: |-
         Changes one of a lab profile's activities with a JSON merge patch: send only the members that change, with the
         version you read in `If-Match`.
@@ -1358,7 +1358,7 @@ paths:
       operationId: patchActivity
     delete:
       tags:
-        - LabProfileActivities
+        - Lab Profile Activities
       summary: Deletes one of a lab profile's activities by its Skillable id, with its answers, scripts, outcomes, skills and learner results.
       description: |-
         **Learner results are deleted with the activity**, as in Studio: every learner's result for it is gone, and
@@ -1486,7 +1486,7 @@ paths:
   /v1/labprofiles/{labProfileId}/activities/alias/{alias}:
     get:
       tags:
-        - LabProfileActivities
+        - Lab Profile Activities
       summary: Retrieves one of a lab profile's activities by the alias its instructions place it by (`@lab.Activity(alias)`), with its answers, scripts, outcomes, skills and version.
       description: |-
         **The alias** is the activity's `replacementTokenAlias`: letters, digits, `_` and `-`, at most 50 characters.
@@ -1640,7 +1640,7 @@ paths:
   /v1/labprofiles/{labProfileId}/activities/external/{externalId}:
     delete:
       tags:
-        - LabProfileActivities
+        - Lab Profile Activities
       summary: Deletes one of a lab profile's activities by your external id, matched ignoring case, with its answers, scripts, outcomes, skills and learner results.
       description: |-
         **The external id** is matched within this lab only, ignoring case; another lab's activity with the same external
@@ -1756,7 +1756,7 @@ paths:
   /v1/labprofiles/{labProfileId}/activitygroups:
     get:
       tags:
-        - LabProfileActivityGroups
+        - Lab Profile Activity Groups
       summary: Retrieves one page of the activity groups a lab profile delivers, each with the ids of its member activities.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -1909,7 +1909,7 @@ paths:
       operationId: listActivityGroups
     post:
       tags:
-        - LabProfileActivityGroups
+        - Lab Profile Activity Groups
       summary: Creates one activity group on a lab profile, with its name, alias, item-bank and scoring settings.
       description: |-
         **The body** is the group as a read returns it, without its read-only members. Every member but `name` and
@@ -2139,7 +2139,7 @@ paths:
   /v1/labprofiles/{labProfileId}/activitygroups/{activityGroupId}:
     get:
       tags:
-        - LabProfileActivityGroups
+        - Lab Profile Activity Groups
       summary: Retrieves one of a lab profile's activity groups by its Skillable id, with the ids of its member activities.
       description: |-
         **The response** is the group as the list returns it.
@@ -2245,7 +2245,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     delete:
       tags:
-        - LabProfileActivityGroups
+        - Lab Profile Activity Groups
       summary: Deletes one of a lab profile's activity groups, once it has no member activities, with its learner results and its tokens in the instructions.
       description: |-
         **Only an empty group is deleted.** A group that still has member activities is a `409` whose detail says how many,
@@ -2348,7 +2348,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     patch:
       tags:
-        - LabProfileActivityGroups
+        - Lab Profile Activity Groups
       summary: 'Changes one of a lab profile''s activity groups: send only the members that change.'
       description: |-
         **The body is the group's changes**, as `application/merge-patch+json` (RFC 7396) or `application/json`, which mean
@@ -2626,7 +2626,7 @@ paths:
   /v1/labprofiles/{labProfileId}/authenticatedlaunchlinks:
     get:
       tags:
-        - LabProfileAuthenticatedLaunchLinks
+        - Lab Profile Authenticated Launch Links
       summary: Retrieves one page of a lab profile's own authenticated launch links.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -2745,7 +2745,7 @@ paths:
       operationId: listAuthenticatedLaunchLinks
     post:
       tags:
-        - LabProfileAuthenticatedLaunchLinks
+        - Lab Profile Authenticated Launch Links
       summary: 'Adds an authenticated launch link to a lab profile: lets an authentication provider''s users launch the lab.'
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and nothing is written.
@@ -2908,7 +2908,7 @@ paths:
   /v1/labprofiles/{labProfileId}/authenticatedlaunchlinks/{authenticationProviderId}:
     get:
       tags:
-        - LabProfileAuthenticatedLaunchLinks
+        - Lab Profile Authenticated Launch Links
       summary: Retrieves a lab profile's authenticated launch link for one authentication provider.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -3005,7 +3005,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     put:
       tags:
-        - LabProfileAuthenticatedLaunchLinks
+        - Lab Profile Authenticated Launch Links
       summary: Replaces the expiry and limits of a lab profile's authenticated launch link for one authentication provider.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and nothing is written.
@@ -3177,7 +3177,7 @@ paths:
       operationId: updateAuthenticatedLaunchLink
     delete:
       tags:
-        - LabProfileAuthenticatedLaunchLinks
+        - Lab Profile Authenticated Launch Links
       summary: Removes a lab profile's authenticated launch link for one authentication provider.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and nothing is written.
@@ -3318,7 +3318,7 @@ paths:
   /v1/labprofiles/{labProfileId}/inheritedmachines:
     get:
       tags:
-        - LabProfileInheritedMachines
+        - Lab Profile Inherited Machines
       summary: |-
         Lists the machines a lab profile inherits from its environment: the environment root's own machines, with which of
         them the lab includes and which is its default.
@@ -3421,7 +3421,7 @@ paths:
       operationId: listInheritedMachines
     put:
       tags:
-        - LabProfileInheritedMachines
+        - Lab Profile Inherited Machines
       summary: Replaces the environment machines a lab profile includes, and optionally its default.
       description: |-
         **ALPHA.** This endpoint is still undergoing internal testing.
@@ -3624,7 +3624,7 @@ paths:
   /v1/labprofiles/{labProfileId}/instructionssets:
     get:
       tags:
-        - LabProfileInstructionsSets
+        - Lab Profile Instructions Sets
       summary: Retrieves one page of the instructions sets a lab profile delivers.
       description: |-
         Metadata only, ordered by `displayId`, `languageId`, `id`. Follows content inheritance: `labProfileId` on each
@@ -3777,7 +3777,7 @@ paths:
       operationId: listInstructionsSets
     post:
       tags:
-        - LabProfileInstructionsSets
+        - Lab Profile Instructions Sets
       summary: Creates an instructions set from JSON. Omitted members take their defaults.
       parameters:
         - name: labProfileId
@@ -3957,7 +3957,7 @@ paths:
   /v1/labprofiles/{labProfileId}/instructionssets/{setId}:
     get:
       tags:
-        - LabProfileInstructionsSets
+        - Lab Profile Instructions Sets
       summary: Retrieves one of the instructions sets a lab profile delivers, with its markdown.
       description: |-
         **ALPHA.** This endpoint is still undergoing internal testing.
@@ -4090,7 +4090,7 @@ paths:
           color: '#b26b00'
     put:
       tags:
-        - LabProfileInstructionsSets
+        - Lab Profile Instructions Sets
       summary: Replaces an instructions set from JSON. Send the `GET` body back; a body that changes nothing writes nothing.
       description: |-
         **`If-Match` is required.** Send the set's own `ETag`, from `GET .../instructionssets/{setId}`, not the lab
@@ -4290,7 +4290,7 @@ paths:
   /v1/labprofiles/{labProfileId}/instructionssets/{setId}/export:
     get:
       tags:
-        - LabProfileInstructionsSets
+        - Lab Profile Instructions Sets
       summary: Downloads an instructions set as a zip package.
       description: |-
         **The package.** A root `instructions.md`, the set's markdown exactly as stored, and the set's files at their paths
@@ -4400,7 +4400,7 @@ paths:
   /v1/labprofiles/{labProfileId}/instructionssets/{setId}/import:
     post:
       tags:
-        - LabProfileInstructionsSets
+        - Lab Profile Instructions Sets
       summary: Replaces an instructions set from a zip package.
       description: |-
         **One `multipart/form-data` request**: part `package`, the zip, at most 25 MiB; optional part `note`, appended to
@@ -4616,7 +4616,7 @@ paths:
   /v1/labprofiles/{labProfileId}/instructionssets/{setId}/instructions:
     patch:
       tags:
-        - LabProfileInstructionsSets
+        - Lab Profile Instructions Sets
       summary: Applies exact find/replace edits to an instructions set's markdown, all or nothing.
       description: |-
         **Matching.** Each `find` is matched exactly: ordinal and case-sensitive, with no whitespace, Unicode or
@@ -4815,7 +4815,7 @@ paths:
   /v1/labprofiles/{labProfileId}/instructionssets/{setId}/media:
     post:
       tags:
-        - LabProfileInstructionsSets
+        - Lab Profile Instructions Sets
       summary: Uploads a media file into an instructions set's folder and returns the path to put in its markdown.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and nothing is stored.
@@ -4985,7 +4985,7 @@ paths:
   /v1/labprofiles/{labProfileId}/instructionssets/import:
     post:
       tags:
-        - LabProfileInstructionsSets
+        - Lab Profile Instructions Sets
       summary: Creates an instructions set from a zip package.
       description: |-
         **One `multipart/form-data` request**: part `package`, the zip, at most 25 MiB, held to the import's archive rules;
@@ -5191,7 +5191,7 @@ paths:
   /v1/labprofiles/{labProfileId}/machines/{machineId}/endpoints:
     get:
       tags:
-        - LabProfileMachineEndpoints
+        - Lab Profile Machine Endpoints
       summary: Lists a machine's endpoints.
       description: |-
         **ALPHA.** This endpoint is still undergoing internal testing.
@@ -5297,7 +5297,7 @@ paths:
       operationId: listEndpoints
     post:
       tags:
-        - LabProfileMachineEndpoints
+        - Lab Profile Machine Endpoints
       summary: Adds an endpoint to a machine.
       description: |-
         **ALPHA.** This endpoint is still undergoing internal testing.
@@ -5478,7 +5478,7 @@ paths:
   /v1/labprofiles/{labProfileId}/machines/{machineId}/endpoints/{endpointId}:
     get:
       tags:
-        - LabProfileMachineEndpoints
+        - Lab Profile Machine Endpoints
       summary: Retrieves one of a machine's endpoints.
       description: |-
         **ALPHA.** This endpoint is still undergoing internal testing.
@@ -5581,7 +5581,7 @@ paths:
           color: '#b26b00'
     put:
       tags:
-        - LabProfileMachineEndpoints
+        - Lab Profile Machine Endpoints
       summary: Replaces one of a machine's endpoints.
       description: |-
         **ALPHA.** This endpoint is still undergoing internal testing.
@@ -5751,7 +5751,7 @@ paths:
       operationId: updateEndpoint
     delete:
       tags:
-        - LabProfileMachineEndpoints
+        - Lab Profile Machine Endpoints
       summary: Removes one of a machine's endpoints.
       description: |-
         **ALPHA.** This endpoint is still undergoing internal testing.
@@ -5864,7 +5864,7 @@ paths:
   /v1/labprofiles/{labProfileId}/machines:
     get:
       tags:
-        - LabProfileMachines
+        - Lab Profile Machines
       summary: Retrieves one page of a lab profile's own machines, with the lab's stored resource totals.
       description: |-
         **ALPHA.** This endpoint is still undergoing internal testing.
@@ -6087,7 +6087,7 @@ paths:
       operationId: listMachines
     post:
       tags:
-        - LabProfileMachines
+        - Lab Profile Machines
       summary: Attaches a VM profile to a lab profile as a new machine, with every other setting derived by the server.
       description: |-
         **ALPHA.** This endpoint is still undergoing internal testing.
@@ -6326,7 +6326,7 @@ paths:
   /v1/labprofiles/{labProfileId}/machines/{machineId}:
     get:
       tags:
-        - LabProfileMachines
+        - Lab Profile Machines
       summary: Retrieves one of a lab profile's own machines.
       description: |-
         **ALPHA.** This endpoint is still undergoing internal testing.
@@ -6453,7 +6453,7 @@ paths:
           color: '#b26b00'
     put:
       tags:
-        - LabProfileMachines
+        - Lab Profile Machines
       summary: Replaces the configuration of one of a lab profile's own machines.
       description: |-
         **ALPHA.** This endpoint is still undergoing internal testing.
@@ -6701,7 +6701,7 @@ paths:
       operationId: updateMachine
     delete:
       tags:
-        - LabProfileMachines
+        - Lab Profile Machines
       summary: Removes one of a lab profile's own machines, or discloses what refers to it.
       description: |-
         **ALPHA.** This endpoint is still undergoing internal testing.
@@ -6861,7 +6861,7 @@ paths:
   /v1/labprofiles/{labProfileId}/machines/candidates:
     get:
       tags:
-        - LabProfileMachines
+        - Lab Profile Machines
       summary: Retrieves one page of the VM profiles the caller may attach to a lab profile.
       description: |-
         **ALPHA.** This endpoint is still undergoing internal testing.
@@ -7051,7 +7051,7 @@ paths:
   /v1/labprofiles/{labProfileId}/machines/order:
     put:
       tags:
-        - LabProfileMachines
+        - Lab Profile Machines
       summary: Sets the order of a lab profile's own machines.
       description: |-
         **ALPHA.** This endpoint is still undergoing internal testing.
@@ -7313,7 +7313,7 @@ paths:
   /v1/labprofiles/{labProfileId}/resources:
     get:
       tags:
-        - LabProfileResources
+        - Lab Profile Resources
       summary: Retrieves one page of a lab profile's own resources.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -7438,7 +7438,7 @@ paths:
       operationId: listResources
     post:
       tags:
-        - LabProfileResources
+        - Lab Profile Resources
       summary: Adds an external link to a lab profile's resources.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and nothing is written.
@@ -7616,7 +7616,7 @@ paths:
   /v1/labprofiles/{labProfileId}/resources/{resourceId}:
     get:
       tags:
-        - LabProfileResources
+        - Lab Profile Resources
       summary: Retrieves one of a lab profile's own resources.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -7716,7 +7716,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     put:
       tags:
-        - LabProfileResources
+        - Lab Profile Resources
       summary: Replaces one of a lab profile's own resources.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and nothing is written.
@@ -7907,7 +7907,7 @@ paths:
       operationId: updateResource
     delete:
       tags:
-        - LabProfileResources
+        - Lab Profile Resources
       summary: Removes one of a lab profile's own resources.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and nothing is written.
@@ -8050,7 +8050,7 @@ paths:
   /v1/labprofiles/{labProfileId}/resources/order:
     put:
       tags:
-        - LabProfileResources
+        - Lab Profile Resources
       summary: Sets the order of a lab profile's own resources.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401`.
@@ -8231,7 +8231,7 @@ paths:
   /v1/labprofiles/{labProfileId}/resources/upload:
     post:
       tags:
-        - LabProfileResources
+        - Lab Profile Resources
       summary: Uploads a file and adds it to a lab profile's resources.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and nothing is stored.
@@ -8525,7 +8525,7 @@ paths:
   /v1/labprofiles:
     post:
       tags:
-        - LabProfiles
+        - Lab Profiles
       summary: |-
         Creates a new lab profile from scratch with its full base field set, applying server-side defaults
         to every omitted value.
@@ -8718,7 +8718,7 @@ paths:
   /v1/labprofiles/{labProfileId}:
     get:
       tags:
-        - LabProfiles
+        - Lab Profiles
       summary: Retrieves a single lab profile's full base representation by identifier.
       description: |-
         The body is the same `LabProfileResponse` the create and the update return, so a body read here can be
@@ -8903,7 +8903,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     put:
       tags:
-        - LabProfiles
+        - Lab Profiles
       summary: Replaces a lab profile's base fields, as a full replacement.
       description: |-
         Every writable base field is written: a nullable field left out is cleared, and
@@ -9132,7 +9132,7 @@ paths:
       operationId: updateLabProfile
     delete:
       tags:
-        - LabProfiles
+        - Lab Profiles
       summary: Soft-deletes a lab profile.
       description: |-
         The delete is not recoverable via the API: the row is soft-deleted (`Deleted` true, `Enabled` false,
@@ -9231,7 +9231,7 @@ paths:
   /v1/labprofiles/{labProfileId}/clone:
     post:
       tags:
-        - LabProfiles
+        - Lab Profiles
       summary: Creates a new lab profile by cloning an existing lab profile.
       description: |-
         The controller checks only the coarse, organization-agnostic view/create permissions; the
@@ -9458,7 +9458,7 @@ paths:
   /v1/labprofiles/{labProfileId}/content/change:
     post:
       tags:
-        - LabProfiles
+        - Lab Profiles
       summary: Starts or stops inheriting a lab profile's content through its parent.
       description: |-
         The disclose-and-force flow, as for the other changes: `409` with the full impact and nothing written
@@ -9632,7 +9632,7 @@ paths:
   /v1/labprofiles/{labProfileId}/environment/change:
     post:
       tags:
-        - LabProfiles
+        - Lab Profiles
       summary: Sets or clears the lab profile a profile inherits its environment from.
       description: |-
         The disclose-and-force flow, as for the organization change: `409` with the full impact and nothing
@@ -9845,7 +9845,7 @@ paths:
   /v1/labprofiles/{labProfileId}/organization/change:
     post:
       tags:
-        - LabProfiles
+        - Lab Profiles
       summary: Moves a lab profile to another organization, and to another platform when the two must move together.
       description: |-
         The disclose-and-force flow: without `?force=true` the request is refused with `409` carrying every
@@ -9986,7 +9986,7 @@ paths:
   /v1/labprofiles/{labProfileId}/parent/change:
     post:
       tags:
-        - LabProfiles
+        - Lab Profiles
       summary: Sets or clears a lab profile's parent.
       description: |-
         The disclose-and-force flow, as for the organization and environment changes: `409` with the full impact
@@ -10136,7 +10136,7 @@ paths:
   /v1/labprofiles/{labProfileId}/report:
     get:
       tags:
-        - LabProfiles
+        - Lab Profiles
       summary: Reports what would stop a lab profile launching, and which stored data will fail or be dropped while it runs.
       description: |-
         **Advisory, never gating.** A profile reporting `ready: false` can still be enabled and launched.
@@ -10248,7 +10248,7 @@ paths:
   /v1/labprofiles/search:
     post:
       tags:
-        - LabProfiles
+        - Lab Profiles
       summary: Retrieves a paginated, filtered, sorted page of lab profile summaries.
       description: |-
         **This is a search at `POST …/search`**, leaving the bare `POST` on the collection for *create*.
@@ -10493,7 +10493,7 @@ paths:
   /v1/labprofiles/templates/{templateId}:
     post:
       tags:
-        - LabProfiles
+        - Lab Profiles
       summary: Creates a new lab profile by cloning an existing template.
       description: |-
         `templateId` is the `id` of a template as the template list returns it
@@ -10688,7 +10688,7 @@ paths:
   /v1/labprofiles/{labProfileId}/settings:
     get:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Retrieves every settings group of a lab profile in one response.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -10897,7 +10897,7 @@ paths:
       operationId: getSettings
     patch:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Changes any of a lab profile's settings, in any group, in a single transaction.
       description: |-
         **A JSON Merge Patch (RFC 7396).** Send only what changes: `{"timing": {"maxAllowedBuildMinutes": 45}}` changes
@@ -11261,7 +11261,7 @@ paths:
   /v1/labprofiles/{labProfileId}/settings/access:
     get:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Retrieves a lab profile's Access settings group, exactly as stored.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -11346,7 +11346,7 @@ paths:
       operationId: getAccessSettings
     put:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Replaces a lab profile's Access settings group as a whole — all 11 fields in one call.
       description: |-
         **Full replacement, not a patch: the body carries every field.** A field left out of the body, or a member the
@@ -11518,7 +11518,7 @@ paths:
   /v1/labprofiles/{labProfileId}/settings/appearance:
     get:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Retrieves a lab profile's Appearance settings group, exactly as stored.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -11609,7 +11609,7 @@ paths:
       operationId: getAppearanceSettings
     put:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Replaces a lab profile's Appearance settings group as a whole — all 18 fields in one call.
       description: |-
         **Full replacement, not a patch: the body carries every field.** A field left out of the body, or a member the
@@ -11779,7 +11779,7 @@ paths:
   /v1/labprofiles/{labProfileId}/settings/cloud:
     get:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Retrieves a lab profile's Cloud settings group, exactly as stored.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -11866,7 +11866,7 @@ paths:
       operationId: getCloudSettings
     put:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Replaces a lab profile's Cloud settings group as a whole — its writable fields in one call.
       description: |-
         **Full replacement, not a patch: the body carries every field.** A field left out of the body, or a member the
@@ -12068,7 +12068,7 @@ paths:
   /v1/labprofiles/{labProfileId}/settings/inheritance:
     get:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Retrieves a lab profile's Inheritance settings group — its 4 flags, exactly as stored.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -12146,7 +12146,7 @@ paths:
       operationId: getInheritanceSettings
     put:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Replaces a lab profile's Inheritance settings group as a whole — all 4 flags in one call.
       description: |-
         **Full replacement, not a patch: the body carries every field.** A field left out of the body, or a member the
@@ -12296,7 +12296,7 @@ paths:
   /v1/labprofiles/{labProfileId}/settings/lab-agent:
     get:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Retrieves a lab profile's Lab Agent settings group, exactly as stored.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -12379,7 +12379,7 @@ paths:
       operationId: getLabAgentSettings
     put:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: 'Replaces a lab profile''s Lab Agent settings group as a whole: all 7 fields in one call.'
       description: |-
         **Full replacement, not a patch: the body carries every field.** A field left out of the body, or a member the
@@ -12544,7 +12544,7 @@ paths:
   /v1/labprofiles/{labProfileId}/settings/preinstancing:
     get:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Retrieves a lab profile's Preinstancing settings group, exactly as stored.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -12629,7 +12629,7 @@ paths:
       operationId: getPreinstancingSettings
     put:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Replaces a lab profile's Preinstancing settings group as a whole — its writable fields in one call.
       description: |-
         **Full replacement, not a patch: the body carries every field.** A field left out of the body, or a member the
@@ -12807,7 +12807,7 @@ paths:
   /v1/labprofiles/{labProfileId}/settings/preinstancing/resetfailures:
     post:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Clears a lab profile's preinstancing launch-failure circuit breaker.
       description: |-
         **A transition, not a setting.** The platform trips `preinstanceMaxLaunchFailuresExceeded` when launch
@@ -12918,7 +12918,7 @@ paths:
   /v1/labprofiles/{labProfileId}/settings/pricing:
     get:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Retrieves a lab profile's Pricing settings group, exactly as stored.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -12996,7 +12996,7 @@ paths:
       operationId: getPricingSettings
     put:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Replaces a lab profile's Pricing settings group — its one writable field.
       description: |-
         **Full replacement of the one writable field: the body carries it.** `customPremiumPrice` is written on every
@@ -13148,7 +13148,7 @@ paths:
   /v1/labprofiles/{labProfileId}/settings/publishing:
     get:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Retrieves a lab profile's Publishing settings group, exactly as stored.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -13225,7 +13225,7 @@ paths:
       operationId: getPublishingSettings
     put:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: |-
         Replaces a lab profile's Publishing settings group as a whole — all 5 fields in one call. This is the
         first API path that can publish a lab profile to a template gallery.
@@ -13368,7 +13368,7 @@ paths:
   /v1/labprofiles/{labProfileId}/settings/scoring:
     get:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Retrieves a lab profile's Scoring settings group, exactly as stored.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -13445,7 +13445,7 @@ paths:
       operationId: getScoringSettings
     put:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Replaces a lab profile's Scoring settings group as a whole — all 4 fields in one call.
       description: |-
         **Full replacement, not a patch: the body carries every field.** A field left out of the body, or a member the
@@ -13595,7 +13595,7 @@ paths:
   /v1/labprofiles/{labProfileId}/settings/scripting:
     get:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Retrieves a lab profile's Scripting settings group, exactly as stored.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -13672,7 +13672,7 @@ paths:
       operationId: getScriptingSettings
     put:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Replaces a lab profile's Scripting settings group as a whole — all 3 fields in one call.
       description: |-
         **Full replacement, not a patch: the body carries every field.** A field left out of the body, or a member the
@@ -13834,7 +13834,7 @@ paths:
   /v1/labprofiles/{labProfileId}/settings/session:
     get:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Retrieves a lab profile's Session settings group, exactly as stored.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -13918,7 +13918,7 @@ paths:
       operationId: getSessionSettings
     put:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Replaces a lab profile's Session settings group as a whole — all 12 fields in one call.
       description: |-
         **Full replacement, not a patch: the body carries every field.** A field left out of the body, or a member the
@@ -14083,7 +14083,7 @@ paths:
   /v1/labprofiles/{labProfileId}/settings/sharedclass:
     get:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Retrieves a lab profile's Shared-Class settings group, exactly as stored.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -14162,7 +14162,7 @@ paths:
       operationId: getSharedClassSettings
     put:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Replaces a lab profile's Shared-Class settings group as a whole.
       description: |-
         **Full replacement, not a patch: the body carries every field.** A field left out of the body, or a member the
@@ -14343,7 +14343,7 @@ paths:
   /v1/labprofiles/{labProfileId}/settings/storage:
     get:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Retrieves a lab profile's Storage settings group, exactly as stored.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -14416,7 +14416,7 @@ paths:
       operationId: getStorageSettings
     put:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Replaces a lab profile's Storage settings group as a whole — its one field.
       description: |-
         **Full replacement, not a patch: the body carries the field.** Left out of the body, like a member the group does
@@ -14545,7 +14545,7 @@ paths:
   /v1/labprofiles/{labProfileId}/settings/timing:
     get:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Retrieves a lab profile's Timing settings group, exactly as stored.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -14631,7 +14631,7 @@ paths:
       operationId: getTimingSettings
     put:
       tags:
-        - LabProfileSettings
+        - Lab Profile Settings
       summary: Replaces a lab profile's Timing settings group as a whole — all 12 fields in one call.
       description: |-
         **Full replacement, not a patch: the body carries every field.** A field left out of the body, or a member the
@@ -14818,7 +14818,7 @@ paths:
   /v1/labprofiles/templates:
     get:
       tags:
-        - LabProfileTemplates
+        - Lab Profile Templates
       summary: Lists the lab profile templates the caller can use, a page at a time, by plain query parameters.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -15080,7 +15080,7 @@ paths:
   /v1/labprofiles/templates/tags:
     get:
       tags:
-        - LabProfileTemplates
+        - Lab Profile Templates
       summary: Lists the gallery tags, with their values, that the caller can filter the template list by, a page at a time.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -15207,7 +15207,7 @@ paths:
   /v1/labseries:
     post:
       tags:
-        - LabSeries
+        - Lab Series
       summary: |-
         Creates a lab series — its basic information, limits, lab host and file share tags, and the API consumers it
         is published to — in one call.
@@ -15346,7 +15346,7 @@ paths:
   /v1/labseries/{labSeriesId}:
     get:
       tags:
-        - LabSeries
+        - Lab Series
       summary: Retrieves a single lab series in full.
       description: |-
         The body carries everything Studio shows for the series — its basic information, limits, lab host tags,
@@ -15478,7 +15478,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     put:
       tags:
-        - LabSeries
+        - Lab Series
       summary: |-
         Replaces a lab series — its basic information, limits, lab host and file share tags, and the API consumers it
         is published to — in one call, as a full replacement, and records an optional note of the change.
@@ -15675,7 +15675,7 @@ paths:
       operationId: updateLabSeries
     delete:
       tags:
-        - LabSeries
+        - Lab Series
       summary: Deletes a lab series.
       description: |-
         The series' notes, API consumer publication, tags and favorites are removed with it, and every member lab
@@ -15753,7 +15753,7 @@ paths:
   /v1/labseries/search:
     post:
       tags:
-        - LabSeries
+        - Lab Series
       summary: Retrieves a paginated and filtered list of lab series the user is authorized to view.
       description: |-
         `apiConsumerCount` is `0` for a caller without the publication permission — the permission that
@@ -16141,7 +16141,7 @@ paths:
   /v1/templategallery/templates:
     post:
       tags:
-        - TemplateGallery
+        - Template Gallery
       summary: Lists the lab profile templates the caller can use, a page at a time, filtered by a request body.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -16333,7 +16333,7 @@ paths:
   /v1/templategallery/templates/{templateId}:
     delete:
       tags:
-        - TemplateGallery
+        - Template Gallery
       summary: Deletes a template from the template gallery.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -16387,7 +16387,7 @@ paths:
   /v1/templategallery/templates/{templateId}/favorite:
     post:
       tags:
-        - TemplateGallery
+        - Template Gallery
       summary: Marks a template as one of the caller's favorites.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -16450,7 +16450,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     delete:
       tags:
-        - TemplateGallery
+        - Template Gallery
       summary: Removes a template from the caller's favorites.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -16514,7 +16514,7 @@ paths:
   /v1/labprofiles/{labProfileId}/lifecycleactions/{lifeCycleActionId}:
     delete:
       tags:
-        - LabProfileLifeCycleActions
+        - Lab Profile Life Cycle Actions
       summary: Deletes one of a lab profile's own life-cycle actions.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and nothing is written.
@@ -16664,7 +16664,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     get:
       tags:
-        - LabProfileLifeCycleActions
+        - Lab Profile Life Cycle Actions
       summary: Retrieves one of a lab profile's own life-cycle actions.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -16778,7 +16778,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     put:
       tags:
-        - LabProfileLifeCycleActions
+        - Lab Profile Life Cycle Actions
       summary: Replaces one of a lab profile's own life-cycle actions.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and nothing is written.
@@ -17035,7 +17035,7 @@ paths:
   /v1/labprofiles/{labProfileId}/networks/{networkId}:
     delete:
       tags:
-        - LabProfileNetworks
+        - Lab Profile Networks
       summary: Removes one of a lab profile's own networks, or discloses what uses it.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and nothing is written.
@@ -17197,7 +17197,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     get:
       tags:
-        - LabProfileNetworks
+        - Lab Profile Networks
       summary: Retrieves one of a lab profile's own networks.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -17308,7 +17308,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     put:
       tags:
-        - LabProfileNetworks
+        - Lab Profile Networks
       summary: Replaces one of a lab profile's own networks, judging only what the request changes.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and nothing is written.
@@ -17535,7 +17535,7 @@ paths:
   /v1/labprofiles/{labProfileId}/inheritednetworks:
     get:
       tags:
-        - LabProfileNetworks
+        - Lab Profile Networks
       summary: 'Lists the networks a lab profile inherits from its environment: the environment''s own networks, with which of them the lab includes.'
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -17625,7 +17625,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     put:
       tags:
-        - LabProfileNetworks
+        - Lab Profile Networks
       summary: Replaces the environment networks a lab profile that inherits its environment includes.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and nothing is written.
@@ -17770,7 +17770,7 @@ paths:
   /v1/labprofiles/{labProfileId}/lifecycleactions:
     get:
       tags:
-        - LabProfileLifeCycleActions
+        - Lab Profile Life Cycle Actions
       summary: Retrieves a lab profile's own life-cycle actions, every author field included.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -17922,7 +17922,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     post:
       tags:
-        - LabProfileLifeCycleActions
+        - Lab Profile Life Cycle Actions
       summary: Creates one of a lab profile's own life-cycle actions.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and nothing is written.
@@ -18149,7 +18149,7 @@ paths:
   /v1/labprofiles/{labProfileId}/lifecycleactions/options:
     get:
       tags:
-        - LabProfileLifeCycleActions
+        - Lab Profile Life Cycle Actions
       summary: Retrieves what a lab profile offers its life-cycle actions, with a name for every integer value.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -18433,7 +18433,7 @@ paths:
   /v1/labprofiles/{labProfileId}/networks:
     get:
       tags:
-        - LabProfileNetworks
+        - Lab Profile Networks
       summary: Retrieves one page of a lab profile's own networks, with what the caller may set on them and the lab's stored resource totals.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -18593,7 +18593,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     post:
       tags:
-        - LabProfileNetworks
+        - Lab Profile Networks
       summary: Creates one of a lab profile's own networks, with the server's defaults and the network rules applied.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and nothing is written.
@@ -18793,7 +18793,7 @@ paths:
   /v1/labprofiles/{labProfileId}/replacementtokens:
     get:
       tags:
-        - LabProfileReplacementTokens
+        - Lab Profile Replacement Tokens
       summary: Lists the replacement tokens a lab profile's instructions and scripts may use.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -18913,7 +18913,7 @@ paths:
   /v1/labprofiles/{labProfileId}/sharedclassnetworks:
     get:
       tags:
-        - LabProfileNetworks
+        - Lab Profile Networks
       summary: Retrieves a lab profile's shared-class role and, for a participant, its class environment and the shared class networks that class environment offers its participants' machines.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -19005,7 +19005,7 @@ paths:
   /v1/scripttemplates/search:
     post:
       tags:
-        - ScriptTemplates
+        - Script Templates
       summary: Searches the script library for the templates the caller may view, a page at a time.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -19158,7 +19158,7 @@ paths:
   /v1/labprofiles/{labProfileId}/containerimages:
     get:
       tags:
-        - LabProfileContainerImages
+        - Lab Profile Container Images
       summary: Retrieves one page of the container images on a lab profile.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -19265,7 +19265,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     post:
       tags:
-        - LabProfileContainerImages
+        - Lab Profile Container Images
       summary: Adds container images to a lab profile.
       description: |-
         Adds every image in `images` to the lab profile's own container images, or none of them. The images must
@@ -19435,7 +19435,7 @@ paths:
   /v1/labprofiles/{labProfileId}/containerimages/{containerImageId}:
     get:
       tags:
-        - LabProfileContainerImages
+        - Lab Profile Container Images
       summary: Retrieves one of the container images on a lab profile.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -19525,7 +19525,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     put:
       tags:
-        - LabProfileContainerImages
+        - Lab Profile Container Images
       summary: Replaces a container image's settings on a lab profile.
       description: |-
         Replaces how the lab profile presents one of its own container images. The body takes the members the read
@@ -19670,7 +19670,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     delete:
       tags:
-        - LabProfileContainerImages
+        - Lab Profile Container Images
       summary: Removes a container image from a lab profile.
       description: |-
         Removes one of the lab profile's own container images, with its connections to the lab profile's container
@@ -19793,7 +19793,7 @@ paths:
   /v1/labprofiles/{labProfileId}/containernetworks:
     get:
       tags:
-        - LabProfileContainerNetworks
+        - Lab Profile Container Networks
       summary: Retrieves one page of the container networks on a lab profile.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -19899,7 +19899,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     post:
       tags:
-        - LabProfileContainerNetworks
+        - Lab Profile Container Networks
       summary: Creates a container network on a lab profile.
       description: |-
         Creates one container network on the lab profile and connects it to the container images named in
@@ -20054,7 +20054,7 @@ paths:
   /v1/labprofiles/{labProfileId}/containernetworks/{containerNetworkId}:
     get:
       tags:
-        - LabProfileContainerNetworks
+        - Lab Profile Container Networks
       summary: Retrieves one of the container networks on a lab profile.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -20142,7 +20142,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     put:
       tags:
-        - LabProfileContainerNetworks
+        - Lab Profile Container Networks
       summary: Replaces a container network on a lab profile.
       description: |-
         Replaces one of the lab profile's own container networks: its name, description, web access and the container
@@ -20296,7 +20296,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     delete:
       tags:
-        - LabProfileContainerNetworks
+        - Lab Profile Container Networks
       summary: Removes a container network from a lab profile.
       description: |-
         Removes one of the lab profile's own container networks, with its connections to the lab profile's container
@@ -20416,7 +20416,7 @@ paths:
   /v1/labprofiles/{labProfileId}/notes:
     get:
       tags:
-        - LabProfileNotes
+        - Lab Profile Notes
       summary: Retrieves one page of a lab profile's notes, newest first.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -20520,7 +20520,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     post:
       tags:
-        - LabProfileNotes
+        - Lab Profile Notes
       summary: Adds a note to a lab profile.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and nothing is written.
@@ -20659,7 +20659,7 @@ paths:
   /v1/labprofiles/{labProfileId}/notes/{noteId}:
     get:
       tags:
-        - LabProfileNotes
+        - Lab Profile Notes
       summary: Retrieves one of a lab profile's notes.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and return no data.
@@ -20748,7 +20748,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     put:
       tags:
-        - LabProfileNotes
+        - Lab Profile Notes
       summary: Replaces one of a lab profile's notes. A body that matches the stored note writes nothing.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and nothing is written.
@@ -20884,7 +20884,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     delete:
       tags:
-        - LabProfileNotes
+        - Lab Profile Notes
       summary: Deletes one of a lab profile's notes.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401` and nothing is deleted.
@@ -20971,7 +20971,7 @@ paths:
   /v1/labprofiles/{labProfileId}/skills:
     post:
       tags:
-        - LabProfileSkillAssignments
+        - Lab Profile Skill Assignments
       summary: Assigns skills to a lab profile.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401`.
@@ -21107,7 +21107,7 @@ paths:
                 $ref: '#/components/schemas/Problem'
     put:
       tags:
-        - LabProfileSkillAssignments
+        - Lab Profile Skill Assignments
       summary: Replaces the skills assigned to a lab profile.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401`.
@@ -21228,7 +21228,7 @@ paths:
   /v1/labprofiles/{labProfileId}/skills/{skillId}:
     delete:
       tags:
-        - LabProfileSkillAssignments
+        - Lab Profile Skill Assignments
       summary: Removes a skill from a lab profile.
       description: |-
         **Authentication is required.** Unauthenticated requests are rejected with `401`.
@@ -33609,73 +33609,73 @@ components:
 security:
   - Bearer: []
 tags:
-  - name: LabProfileActivities
+  - name: Lab Profile Activities
     x-displayName: Lab Profile Activities
     description: Create, read, change and delete the activities (questions and automated checks) a lab profile delivers.
-  - name: LabProfileActivityGroups
+  - name: Lab Profile Activity Groups
     x-displayName: Lab Profile Activity Groups
     description: List, read and create the activity groups (item banks and scored groups) of a lab profile.
-  - name: LabProfileAuthenticatedLaunchLinks
+  - name: Lab Profile Authenticated Launch Links
     x-displayName: Lab Profile Authenticated Launch Links
     description: Let an authentication provider launch a lab profile directly, with an expiry and launch limits.
-  - name: LabProfileContainerImages
+  - name: Lab Profile Container Images
     x-displayName: Lab Profile Container Images
     description: The container images on a lab profile, and how the lab shows each one.
-  - name: LabProfileContainerNetworks
+  - name: Lab Profile Container Networks
     x-displayName: Lab Profile Container Networks
     description: The networks that connect a lab profile's container images, and whether they can reach the internet.
-  - name: LabProfileInheritedMachines
+  - name: Lab Profile Inherited Machines
     x-displayName: Lab Profile Inherited Machines
     description: Choose which of its environment's machines a lab profile includes, and which is its default.
-  - name: LabProfileInstructionsSets
+  - name: Lab Profile Instructions Sets
     x-displayName: Lab Profile Instructions Sets
     description: Read, create and edit the instructions sets a lab profile delivers, and upload their media.
-  - name: LabProfileLifeCycleActions
-    x-displayName: Lab Profile Life-Cycle Actions
+  - name: Lab Profile Life Cycle Actions
+    x-displayName: Lab Profile Life Cycle Actions
     description: 'The actions a lab profile runs at points in a lab instance''s life, such as when it starts or ends: scripts, web requests and notifications. The options endpoint names every value an action can take.'
-  - name: LabProfileMachineEndpoints
+  - name: Lab Profile Machine Endpoints
     x-displayName: Lab Profile Machine Endpoints
     description: Manage the connection endpoints of a lab profile's machines.
-  - name: LabProfileMachines
+  - name: Lab Profile Machines
     x-displayName: Lab Profile Machines
     description: Attach, configure, reorder and remove the virtual machines of a lab profile.
-  - name: LabProfileNetworks
+  - name: Lab Profile Networks
     x-displayName: Lab Profile Networks
     description: A lab profile's own networks, the environment networks a lab profile that inherits its environment includes, and the shared class networks a class environment offers its participants.
-  - name: LabProfileNotes
+  - name: Lab Profile Notes
     x-displayName: Lab Profile Notes
     description: List, read, add, replace and delete the notes on a lab profile.
-  - name: LabProfileReplacementTokens
+  - name: Lab Profile Replacement Tokens
     x-displayName: Lab Profile Replacement Tokens
     description: The replacement tokens a lab profile's instructions and scripts can use.
-  - name: LabProfileResources
+  - name: Lab Profile Resources
     x-displayName: Lab Profile Resources
     description: Manage the links and files a lab profile offers as resources, and their order.
-  - name: LabProfiles
-    x-displayName: Lab Profiles
-    description: Create, read, update, clone and delete lab profiles, and change their parent, content, environment and organization.
-  - name: LabProfileSettings
+  - name: Lab Profile Settings
     x-displayName: Lab Profile Settings
     description: Read and replace each settings group of a lab profile, or patch any of them in one call.
-  - name: LabProfileSkillAssignments
+  - name: Lab Profile Skill Assignments
     x-displayName: Lab Profile Skill Assignments
     description: Assign skills to a lab profile, replace them and remove them.
-  - name: LabProfileTemplates
+  - name: Lab Profile Templates
     x-displayName: Lab Profile Templates
     description: Find the gallery templates the caller can create lab profiles from, and the tags to filter them by.
-  - name: LabSeries
+  - name: Lab Profiles
+    x-displayName: Lab Profiles
+    description: Create, read, update, clone and delete lab profiles, and change their parent, content, environment and organization.
+  - name: Lab Series
     x-displayName: Lab Series
     description: Create, read, replace, search and delete lab series.
   - name: Organizations
     x-displayName: Organizations
     description: The organizations the caller can act in.
-  - name: ScriptTemplates
+  - name: Script Templates
     x-displayName: Script Templates
     description: Search the script library for the script templates you can use.
   - name: Skills
     x-displayName: Skills
     description: Find skills to assign to lab profiles.
-  - name: TemplateGallery
+  - name: Template Gallery
     x-displayName: Template Gallery
     description: Search the template gallery with a filter body, mark templates as favorites, and delete templates from the gallery.
   - name: Themes
